@@ -1,0 +1,57 @@
+project:
+  name: AI-Based Agricultural Market Price Disparity Detection Using AIS
+  version: 1.0.0
+  optimization_algorithm: Artificial Immune System
+  optimization_method: Clonal Selection Algorithm
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity Detection\9ef84268-d588-465a-a308-a864a43d0070.csv
+  original_records: 10054
+  cleaned_records: 10054
+  target: Modal_Price
+  features:
+  - State
+  - District
+  - Market
+  - Commodity
+  - Variety
+  - Grade
+  - Year
+  - Month
+  - Day
+data_split:
+  training: 0.7
+  validation: 0.15
+  testing: 0.15
+  random_state: 42
+ais_configuration:
+  population_size: 6
+  generations: 5
+  selected_antibodies: 3
+  clones_per_antibody: 2
+  mutation_rate: 0.25
+  fitness_function: Validation RMSE
+  affinity_function: 1 / (1 + RMSE)
+  memory_retention: true
+  population_replacement: true
+optimized_random_forest:
+  n_estimators: 188
+  max_depth: 14
+  min_samples_split: 9
+  min_samples_leaf: 1
+  max_features: 1.0
+optimized_ann:
+  units_1: 88
+  units_2: 120
+  units_3: 56
+  dropout: 0.054
+  learning_rate: 0.0017115
+  batch_size: 16
+price_disparity:
+  threshold_percentage: 15.0
+  accuracy_tolerance: 15.0
+  severity_thresholds:
+    normal_max: 15
+    moderate_max: 30
+    high_max: 50
+best_model: AIS Random Forest
+output_prefix: ais_
