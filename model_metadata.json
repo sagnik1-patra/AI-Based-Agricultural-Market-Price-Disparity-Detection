@@ -1,0 +1,191 @@
+{
+    "project_name": "AI-Based Agricultural Market Price Disparity Detection",
+    "version": "1.0.0",
+    "generated_at": "2026-11-28T12:42:22.989013",
+    "dataset_information": {
+        "original_records": 10054,
+        "cleaned_records": 10054,
+        "removed_records": 0,
+        "total_states": 24,
+        "total_districts": 329,
+        "total_markets": 890,
+        "total_commodities": 199,
+        "total_varieties": 326,
+        "total_grades": 13,
+        "unique_dates": 1,
+        "start_date": "2026-11-28",
+        "end_date": "2026-11-28",
+        "minimum_price": 0.01,
+        "maximum_price": 190000.0,
+        "average_price": 5444.64599331092,
+        "median_price": 4100.0
+    },
+    "data_split": {
+        "training_samples": 7037,
+        "validation_samples": 1508,
+        "testing_samples": 1509
+    },
+    "features": [
+        "State",
+        "District",
+        "Market",
+        "Commodity",
+        "Variety",
+        "Grade",
+        "Year",
+        "Month",
+        "Day"
+    ],
+    "target": "Modal_Price",
+    "validation_metrics": {
+        "random_forest": {
+            "MAE": 1459.540837632501,
+            "MSE": 32531607.173439693,
+            "RMSE": 5703.648584322117,
+            "R2_Score": 0.45650430925195895,
+            "MAPE_Percentage": 39.67087047479674
+        },
+        "artificial_neural_network": {
+            "MAE": 3098.305623179467,
+            "MSE": 64779057.65307648,
+            "RMSE": 8048.543821901977,
+            "R2_Score": -0.08224406182768318,
+            "MAPE_Percentage": 57.11985276550799
+        }
+    },
+    "test_metrics": {
+        "random_forest": {
+            "MAE": 1233.5528010733294,
+            "MSE": 9706341.524098806,
+            "RMSE": 3115.5002044774137,
+            "R2_Score": 0.42761332618214665,
+            "MAPE_Percentage": 168.1423342983803
+        },
+        "artificial_neural_network": {
+            "MAE": 2573.5327707639253,
+            "MSE": 19395832.622748792,
+            "RMSE": 4404.070006567651,
+            "R2_Score": -0.14377967159915683,
+            "MAPE_Percentage": 206.29638399133876
+        }
+    },
+    "best_model": "Random Forest",
+    "best_model_test_metrics": {
+        "MAE": 1233.5528010733294,
+        "MSE": 9706341.524098806,
+        "RMSE": 3115.5002044774137,
+        "R2_Score": 0.42761332618214665,
+        "MAPE_Percentage": 168.1423342983803
+    },
+    "price_disparity_analysis": {
+        "threshold_percentage": 15.0,
+        "total_test_records": 1509,
+        "total_anomalies": 797,
+        "anomaly_percentage": 52.81643472498343,
+        "average_disparity_score": 23.31229746504819,
+        "maximum_disparity_score": 626.8254159889924,
+        "market_status_distribution": {
+            "Normally Priced": 712,
+            "Potentially Undervalued": 456,
+            "Potentially Overvalued": 341
+        }
+    },
+    "training_history": {
+        "loss": [
+            7.10244607925415,
+            1.7024619579315186,
+            1.443477749824524,
+            1.27470064163208,
+            1.1531965732574463,
+            1.1137739419937134,
+            1.0104405879974365,
+            1.0025631189346313,
+            0.9542524814605713,
+            0.8913757801055908,
+            0.8343140482902527,
+            0.8104442358016968,
+            0.8009865880012512,
+            0.7386558651924133,
+            0.7382737398147583,
+            0.7013751864433289,
+            0.6822364330291748,
+            0.6675412058830261,
+            0.646720826625824
+        ],
+        "mae": [
+            1.8382488489151,
+            1.008179783821106,
+            0.9360885620117188,
+            0.8680094480514526,
+            0.8246636390686035,
+            0.8034030795097351,
+            0.7638712525367737,
+            0.7648349404335022,
+            0.7360056042671204,
+            0.7133738398551941,
+            0.6838096380233765,
+            0.6771551966667175,
+            0.6675207614898682,
+            0.6391501426696777,
+            0.6326919794082642,
+            0.6183648705482483,
+            0.6064512729644775,
+            0.6026382446289062,
+            0.5905786752700806
+        ],
+        "val_loss": [
+            2.7114572525024414,
+            0.8926231265068054,
+            0.7608144879341125,
+            0.6439634561538696,
+            1.0843505859375,
+            1.4141722917556763,
+            1.1365177631378174,
+            1.4865176677703857,
+            1.3798823356628418,
+            1.2305147647857666,
+            1.6428208351135254,
+            1.3413251638412476,
+            1.191092610359192,
+            1.5174778699874878,
+            1.402849555015564,
+            1.3154881000518799,
+            1.2910919189453125,
+            1.2628861665725708,
+            1.1626431941986084
+        ],
+        "val_mae": [
+            1.4113245010375977,
+            0.7342218160629272,
+            0.6819441914558411,
+            0.6048458218574524,
+            0.8392429351806641,
+            1.0168806314468384,
+            0.8929723501205444,
+            1.0539250373840332,
+            1.0040501356124878,
+            0.9341267347335815,
+            1.113653302192688,
+            0.9987202286720276,
+            0.9153698086738586,
+            1.07061767578125,
+            1.0081696510314941,
+            0.9877923727035522,
+            0.9558354020118713,
+            0.9587106108665466,
+            0.9119267463684082
+        ]
+    },
+    "limitations": [
+        "Benchmark prices are statistical estimates.",
+        "Detected disparities do not establish unfair pricing.",
+        "The model is intended for cross-sectional analysis.",
+        "The disparity threshold is a configurable heuristic."
+    ],
+    "generated_files": [
+        "model.h5",
+        "model.pkl",
+        "config.yaml",
+        "model_metadata.json"
+    ]
+}

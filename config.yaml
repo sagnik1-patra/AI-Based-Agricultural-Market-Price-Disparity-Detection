@@ -1,0 +1,65 @@
+project:
+  name: AI-Based Agricultural Market Price Disparity Detection
+  version: 1.0.0
+  problem_type: Regression and Price Anomaly Detection
+  description: Agricultural benchmark price estimation and market price disparity
+    assessment
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity Detection\9ef84268-d588-465a-a308-a864a43d0070.csv
+  original_records: 10054
+  cleaned_records: 10054
+  target: Modal_Price
+  categorical_features:
+  - State
+  - District
+  - Market
+  - Commodity
+  - Variety
+  - Grade
+  numerical_features:
+  - Year
+  - Month
+  - Day
+training:
+  training_ratio: 0.7
+  validation_ratio: 0.15
+  testing_ratio: 0.15
+  random_state: 42
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  early_stopping_patience: 15
+random_forest:
+  n_estimators: 200
+  max_depth: 20
+  min_samples_split: 5
+  min_samples_leaf: 3
+neural_network:
+  hidden_layers:
+  - 256
+  - 128
+  - 64
+  - 32
+  activation: relu
+  output_activation: linear
+  optimizer: Adam
+  loss: mse
+  target_transformation: log1p
+price_disparity:
+  threshold_percentage: 15.0
+  categories:
+  - Potentially Undervalued
+  - Normally Priced
+  - Potentially Overvalued
+model_selection:
+  best_model: Random Forest
+  selection_metric: Validation RMSE
+output_files:
+  h5_model: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity
+    Detection\model.h5
+  pkl_model: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity
+    Detection\model.pkl
+  yaml_config: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity
+    Detection\config.yaml
+  json_metadata: C:\Users\sagni\Downloads\AI-Based Agricultural Market Price Disparity
+    Detection\model_metadata.json
